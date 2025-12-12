@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}{{ user.first_name }} {{ user.last_name }} - SmartHiring{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 2rem 0;">
+    <div class="glass-card" style="margin-bottom: 2rem;">
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="profile-info" style="flex: 1;">
+                <h2>{{ user.first_name }} {{ user.last_name }}</h2>
+                <p>
+                    {% if user.experience_level %}
+                        <span class="meta-tag">{{ user.experience_level }} Level</span>
+                    {% endif %}
+                    {% if user.location %}
+                        <span class="meta-tag"><i class="fas fa-map-marker-alt"></i> {{ user.location }}</span>
+                    {% endif %}
+                </p>
+                {% if user.bio %}
+                <p style="margin-top: 1rem; color: var(--text-color);">{{ user.bio }}</p>
+                {% endif %}
+            </div>
+            {% if current_user.is_authenticated and current_user.id == user.id %}
+            <a href="{{ url_for('edit_profile') }}" class="btn btn-primary">
+                <i class="fas fa-edit"></i> Edit Profile
+            </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem;">
+        <!-- Sidebar Info -->
+        <div>
+            <div class="glass-card">
+                <h3 style="margin-bottom: 1rem; color: var(--text-color);">Contact Information</h3>
+                
+                {% if user.email %}
+                <div style="margin-bottom: 1rem;">
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.3rem;">Email</p>
+                    <p style="color: var(--text-color);">{{ user.email }}</p>
+                </div>
+                {% endif %}
+
+                {% if user.phone %}
+                <div style="margin-bottom: 1rem;">
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.3rem;">Phone</p>
+                    <p style="color: var(--text-color);">{{ user.phone }}</p>
+                </div>
+                {% endif %}
+
+                {% if user.location %}
+                <div style="margin-bottom: 1rem;">
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.3rem;">Location</p>
+                    <p style="color: var(--text-color);">{{ user.location }}</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div>
+            <!-- Skills Section -->
+            {% if user.skills %}
+            <div class="glass-card" style="margin-bottom: 2rem;">
+                <h3 style="margin-bottom: 1rem; color: var(--text-color);">Skills</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                    {% for skill in user.skills.split(',') %}
+                    <span class="skill-badge">{{ skill.strip() }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Profile Stats -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="stat-card">
+                    <div class="stat-number">
+                        {% if user.applications %}
+                            {{ user.applications|length }}
+                        {% else %}
+                            0
+                        {% endif %}
+                    </div>
+                    <div class="stat-label">Applications</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">
+                        {% if user.applications %}
+                            {{ user.applications|selectattr('status', 'equalto', 'Interview')|list|length }}
+                        {% else %}
+                            0
+                        {% endif %}
+                    </div>
+                    <div class="stat-label">Interviews</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

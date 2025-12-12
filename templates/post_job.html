@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Post a Job - SmartHiring{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 2rem 0; max-width: 900px;">
+    <div style="margin-bottom: 2rem;">
+        <h1 style="margin-bottom: 0.5rem;">Post a New Job</h1>
+        <p style="color: var(--text-muted);">Create an opportunity and find the best talent for your team.</p>
+    </div>
+
+    <div class="glass-card">
+        <form method="POST">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Job Title *</label>
+                    <input type="text" name="title" required placeholder="e.g. Senior Software Engineer">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Job Type *</label>
+                    <select name="job_type" required>
+                        <option value="Full-Time">Full-Time</option>
+                        <option value="Part-Time">Part-Time</option>
+                        <option value="Contract">Contract</option>
+                        <option value="Remote">Remote</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Location *</label>
+                    <input type="text" name="location" required placeholder="e.g. Remote, New York, San Francisco">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Salary Range *</label>
+                    <input type="text" name="salary" required placeholder="e.g. $100k - $120k">
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Experience Level *</label>
+                    <select name="experience_level" required>
+                        <option value="Entry">Entry Level</option>
+                        <option value="Mid" selected>Mid Level</option>
+                        <option value="Senior">Senior Level</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Industry</label>
+                    <input type="text" name="industry" placeholder="e.g. Technology, Finance">
+                </div>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Job Description *</label>
+                <textarea name="description" rows="6" required placeholder="Describe the role, responsibilities, and what makes it unique..."></textarea>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Required Skills (Comma separated) *</label>
+                <input type="text" name="skills" placeholder="e.g. Python, Flask, React, PostgreSQL" required>
+            </div>
+
+            <!-- Unique Feature: Micro-Task -->
+            <div style="margin-bottom: 2rem; padding: 1.5rem; border: 2px solid var(--primary-color); border-radius: 12px; background: rgba(255, 139, 66, 0.08);">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem; font-size: 1.1rem;">
+                    <i class="fas fa-puzzle-piece"></i> Micro-Task Challenge
+                </h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+                    Candidates must solve this challenge to apply. This helps verify basic skills and commitment.
+                </p>
+
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Challenge Question *</label>
+                    <input type="text" name="task_question" placeholder="e.g. What is the output of print(2**3)?" required>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Correct Answer *</label>
+                    <input type="text" name="task_answer" placeholder="e.g. 8" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem;">
+                <i class="fas fa-paper-plane"></i> Post Job
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

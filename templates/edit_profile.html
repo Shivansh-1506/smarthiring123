@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Profile - SmartHiring{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 2rem 0;">
+    <div style="max-width: 700px; margin: 0 auto;">
+        <div style="margin-bottom: 2rem;">
+            <h1 style="margin-bottom: 0.5rem;">Edit Your Profile</h1>
+            <p style="color: var(--text-muted);">Update your information and attract better opportunities</p>
+        </div>
+
+        <div class="glass-card">
+            <form method="POST">
+                <!-- Basic Information -->
+                <div style="margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--glass-border);">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--text-color);">Basic Information</h3>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">First Name *</label>
+                            <input type="text" name="first_name" value="{{ user.first_name }}" required>
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Last Name *</label>
+                            <input type="text" name="last_name" value="{{ user.last_name }}" required>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Phone</label>
+                        <input type="text" name="phone" value="{{ user.phone or '' }}" placeholder="Your phone number">
+                    </div>
+                </div>
+
+                <!-- Location & Experience -->
+                <div style="margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--glass-border);">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--text-color);">Location & Experience</h3>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Location</label>
+                            <input type="text" name="location" value="{{ user.location or '' }}" placeholder="City, Country">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Experience Level</label>
+                            <select name="experience_level">
+                                <option value="">Select Level</option>
+                                <option value="Entry" {% if user.experience_level == 'Entry' %}selected{% endif %}>Entry Level</option>
+                                <option value="Mid" {% if user.experience_level == 'Mid' %}selected{% endif %}>Mid Level</option>
+                                <option value="Senior" {% if user.experience_level == 'Senior' %}selected{% endif %}>Senior Level</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills & Bio -->
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--text-color);">Skills & Bio</h3>
+                    
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Skills (Comma separated) *</label>
+                        <input type="text" name="skills" value="{{ user.skills or '' }}" required placeholder="e.g. Python, JavaScript, React, SQL">
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">
+                            <i class="fas fa-info-circle"></i> Update your skills to get better job recommendations
+                        </p>
+                    </div>
+
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Bio</label>
+                        <textarea name="bio" placeholder="Tell employers about yourself...">{{ user.bio or '' }}</textarea>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">
+                            A short bio helps employers understand who you are
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-glass" style="flex: 1; text-align: center;">Cancel</a>
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

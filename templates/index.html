@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}SmartHiring - Future of Recruitment{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding: 6rem 0; text-align: center;">
+    <div class="container">
+        <div class="animate-fade-in">
+            <h1 style="margin-bottom: 1.5rem;">
+                Hiring Made <span style="color: var(--primary-color);">Intelligent</span>
+            </h1>
+            <p style="font-size: 1.25rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 2.5rem;">
+                Experience the next generation of recruitment with AI-powered matching, skill verification, and seamless
+                interviews.
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <a href="{{ url_for('jobs') }}" class="btn btn-primary">Find a Job</a>
+                <a href="#" class="btn btn-glass">Post a Job</a>
+            </div>
+        </div>
+
+        <div class="glass-card" style="margin-top: 4rem; text-align: left;">
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+                <div class="feature">
+                    <i class="fas fa-brain"
+                        style="font-size: 2rem; color: var(--accent-color); margin-bottom: 1rem;"></i>
+                    <h3>AI Analysis</h3>
+                    <p style="color: var(--text-muted);">Get instant feedback on your resume with our advanced AI
+                        scoring engine.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-code" style="font-size: 2rem; color: var(--success); margin-bottom: 1rem;"></i>
+                    <h3>Skill Verification</h3>
+                    <p style="color: var(--text-muted);">Prove your worth through interactive micro-tasks and coding
+                        challenges.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-video" style="font-size: 2rem; color: var(--warning); margin-bottom: 1rem;"></i>
+                    <h3>Smart Scheduling</h3>
+                    <p style="color: var(--text-muted);">Automated interview scheduling that works for everyone.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
